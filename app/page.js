@@ -86,6 +86,8 @@ export default function Home() {
   return (
     <>
       <section className="hero">
+        <div className="mega">FundMe<span className="dot">.</span></div>
+        <div className="hero-tag">TRANSPARENT MONEY. <em>ACCOUNTABLE IMPACT.</em></div>
         <div className="hero-label">TOTAL RAISED — LIVE</div>
         <div className={`hero-total mono ${pop ? 'pop' : ''}`}>{fmtRs(shownTotal)}</div>
         {chip !== null && <div className="float-chip" key={Date.now()}>+ {fmtRs(chip)}</div>}
