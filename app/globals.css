@@ -121,3 +121,8 @@ textarea { min-height: 96px; resize: vertical; }
 .update-item .when { color: var(--muted); font-size: 12px; }
 .update-item img { width: 100%; border-radius: 10px; margin-top: 12px; border: 1px solid var(--line); }
 .qr-note { text-align: center; color: var(--muted); font-size: 13px; margin-top: 18px; }
+
+@media (max-width: 640px) {
+  .tagline { display: none; }
+  .topbar { padding: 14px 16px; }
+}
