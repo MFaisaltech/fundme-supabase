@@ -131,6 +131,13 @@ export default function CampaignPage() {
             <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Anonymous" />
             <label>Amount (Rs)</label>
             <input type="number" min="1" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="500" required />
+            <div className="chips">
+              {[100, 500, 1000, 2500, 5000].map((v) => (
+                <button type="button" key={v} className={`chip ${amount === String(v) ? 'active' : ''}`} onClick={() => setAmount(String(v))}>
+                  Rs {v.toLocaleString('en-PK')}
+                </button>
+              ))}
+            </div>
             <div className="form-row">
               <button className="btn" disabled={busy} style={{ width: '100%' }}>{busy ? 'Recording…' : 'Donate now'}</button>
             </div>
