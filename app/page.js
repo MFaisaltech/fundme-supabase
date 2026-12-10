@@ -32,6 +32,17 @@ export default function Home() {
 
   const totalRaised = Object.values(raised).reduce((a, b) => a + b, 0);
   const shownTotal = useCountUp(totalRaised);
+  const [pop, setPop] = useState(false);
+  const prevTotal = useRef(0);
+  useEffect(() => {
+    if (prevTotal.current !== 0 && totalRaised > prevTotal.current) {
+      setPop(true);
+      const t = setTimeout(() => setPop(false), 700);
+      return () => clearTimeout(t);
+    }
+    prevTotal.current = totalRaised;
+  }, [totalRaised]);
+  useEffect(() => { prevTotal.current = totalRaised; }, [totalRaised]);
 
   async function load() {
     const { data: cs } = await supabase
@@ -76,7 +87,7 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="hero-label">TOTAL RAISED — LIVE</div>
-        <div className="hero-total mono">{fmtRs(shownTotal)}</div>
+        <div className={`hero-total mono ${pop ? 'pop' : ''}`}>{fmtRs(shownTotal)}</div>
         {chip !== null && <div className="float-chip" key={Date.now()}>+ {fmtRs(chip)}</div>}
         <div className="hero-sub">
           <span className="live-dot" />
